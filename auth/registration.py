@@ -1,5 +1,4 @@
 from base_api import BaseApi
-from utils.utils import payload_registration
 
 
 class Registration(BaseApi):
