@@ -1,4 +1,4 @@
-from base_api import BaseApi
+from api.base_api import BaseApi
 
 class DeleteNote(BaseApi):
     def __init__(self, token=None):

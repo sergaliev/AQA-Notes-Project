@@ -1,17 +1,18 @@
-from base_api import BaseApi
+from api.base_api import BaseApi
 
 
 class Authorization(BaseApi):
 
-    def authorization(self, json):
+    def authorization(self, email=None, password=None):
         endpoint = "api/login"
+        json = {"email": email, "password": password}
         return self._request(
             method="POST",
             endpoint=endpoint,
             json=json
         )
 
-    def get_token(self, json=None):
-        response = self.authorization(json=json)
+    def get_token(self, email=None, password=None):
+        response = self.authorization(email, password)
         token = f"Bearer {response.json()["token"]}"
         return token
