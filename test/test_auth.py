@@ -3,7 +3,7 @@ from utils.utils import payload_registration
 
 class TestAuth:
     def test_registration(self, obj_registration):
-        body = payload_registration(email="te10t@mail.ru", password="test123", username="T1210")
+        body = payload_registration()
         response = obj_registration.registration(body)
         assert response.status_code == 201, f"Ожидали: 201, Получили: {response.status_code}"
         assert response.json()["message"] == "Успешная регистрация!", (
