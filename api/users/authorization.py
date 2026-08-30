@@ -5,11 +5,11 @@ class Authorization(BaseApi):
 
     def authorization(self, email=None, password=None):
         endpoint = "api/login"
-        json = {"email": email, "password": password}
+        user_data = {"email": email, "password": password}
         return self._request(
             method="POST",
             endpoint=endpoint,
-            json=json
+            json=user_data
         )
 
     def get_token(self, email=None, password=None):
